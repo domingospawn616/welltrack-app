@@ -5,9 +5,16 @@
 WellTrack is a monorepo with two npm workspaces:
 
 - `frontend/`: React, TypeScript and Vite
-- `backend/`: Node.js, Express and TypeScript (PostgreSQL and Prisma are added in T02)
+- `backend/`: Node.js, Express and TypeScript with PostgreSQL and Prisma
 
 It will be deployed as one service: Express serves the API and the built React app.
+
+## Database
+
+PostgreSQL runs locally from `docker-compose.yml`. Prisma 7 manages the schema and migrations
+(`backend/prisma/`). The client is generated into `backend/src/generated/`, which is not committed.
+Code imports the shared client from `backend/src/shared/db/prisma.ts`. Prisma 8 changes the schema
+format and migration commands, so upgrading is a separate decision.
 
 ## Boundaries
 

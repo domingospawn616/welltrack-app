@@ -1,3 +1,4 @@
 dist
+backend/src/generated
 package-lock.json
 *.md
