@@ -28,6 +28,7 @@ Stop the database with `npm run db:down`. Your data is kept in a volume.
 npm run typecheck
 npm run lint
 npm run format:check
+npm test               # needs the database running
 npm run build
 ```
 
