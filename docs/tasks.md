@@ -12,10 +12,10 @@
 | Phase | Weeks | Tasks | Done | Milestone |
 |---|---|---|---|---|
 | 1. Backend | 1-3 | T01-T15 | 9 / 15 | API tested and deployed |
-| 2. Frontend foundation | 4-6 | T16-T23 | 2 / 8 | Users can log all four types |
+| 2. Frontend foundation | 4-6 | T16-T23 | 3 / 8 | Users can log all four types |
 | 3. Full features | 7-9 | T24-T31 | 0 / 8 | History, trends, settings and export work |
 | 4. Polish and launch | 10-12 | T32-T38 | 0 / 7 | Beta users onboarded |
-| **Total** | | | **11 / 38** | |
+| **Total** | | | **12 / 38** | |
 
 ## Gaps in the spec, with the defaults used below
 | Gap | Default |
@@ -76,7 +76,7 @@
   - Done when: Layout works at phone width
 - [x] **T17** API client with automatic token refresh, plus TanStack Query
   - Done when: An expired access token is renewed without logging the user out
-- [ ] **T18** Register, login, forgot and reset pages; protected routes
+- [x] **T18** Register, login, forgot and reset pages; protected routes
   - Done when: Full auth flow works in the browser
 
 ### Week 5
@@ -167,3 +167,4 @@ Mobile apps, wearables, sharing with doctors or family, offline mode.
 | 2026-12-26 | T09 | Deleting an account leaves no rows in any table; needs the password |
 | 2026-12-26 | T16 | Layout works at 360px with no horizontal scroll |
 | 2026-12-26 | T17 | Invalid access token renewed in the browser, including two tabs at once |
+| 2026-12-26 | T18 | Register, login, logout, forgot and reset work in Chrome |
