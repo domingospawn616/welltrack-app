@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+/* Calm colours from the requirements: teal for actions, sage for surfaces. */
+@theme {
+  --color-teal-50: #eef7f6;
+  --color-teal-100: #d5ecea;
+  --color-teal-700: #1f6f6a;
+  --color-teal-800: #185955;
+  --color-sage-50: #f5f7f3;
+  --color-sage-100: #e9ede4;
+  --color-sage-300: #c3ccb8;
+  --color-sage-700: #52604a;
+  --color-ink: #1f2a27;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-sage-50);
+    color: var(--color-ink);
+  }
+
+  /* One clear focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--color-teal-700);
+    outline-offset: 2px;
+  }
+}

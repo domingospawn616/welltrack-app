@@ -17,7 +17,7 @@ npm run db:up          # start PostgreSQL
 npm run db:migrate     # apply migrations
 npm run db:seed        # add the default symptoms and habits
 npm run dev:backend    # http://localhost:3000/api/health
-npm run dev:frontend   # http://localhost:5173 (in a second terminal)
+npm run dev:frontend   # http://localhost:5173 (in a second terminal; /api is proxied to port 3000)
 ```
 
 Stop the database with `npm run db:down`. Your data is kept in a volume.
