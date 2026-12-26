@@ -1,0 +1,90 @@
+# API reference
+
+Base URL: `/api`. Request and response bodies are JSON.
+
+Errors look like `{ "error": "message" }`. Invalid input returns `400` with a `details` list of
+`{ "field", "message" }`.
+
+The auth endpoints marked "rate limited" allow 20 requests per 15 minutes per IP address, then
+return `429`. Register and login share one count; forgot and reset password share another.
+
+## Health
+
+### Health check
+`GET /api/health` (no auth)
+
+Response: `200 OK`
+```json
+{ "status": "ok" }
+```
+
+## Auth
+
+The refresh token is an `httpOnly` cookie named `refresh_token`, valid for 30 days and replaced on
+every use. The access token is valid for 15 minutes.
+
+### Register
+`POST /api/auth/register` (no auth, rate limited)
+
+Request (`timezone` is optional, default `UTC`; password: at least 8 characters, at most 72 bytes):
+```json
+{ "email": "ana@example.com", "password": "correct horse", "displayName": "Ana", "timezone": "Europe/Lisbon" }
+```
+
+Response: `201 Created`, sets the cookie. `409` if the email is already registered.
+```json
+{
+  "user": { "id": "uuid", "email": "ana@example.com", "displayName": "Ana", "timezone": "Europe/Lisbon", "createdAt": "2026-12-26T10:00:00.000Z" },
+  "accessToken": "jwt"
+}
+```
+
+### Log in
+`POST /api/auth/login` (no auth, rate limited)
+
+Request:
+```json
+{ "email": "ana@example.com", "password": "correct horse" }
+```
+
+Response: `200 OK`, same body and cookie as register. `401` for a wrong email or password.
+
+### Refresh
+`POST /api/auth/refresh` (refresh cookie)
+
+Response: `200 OK`, sets a new cookie. `401` if the token is missing, expired or already used. Using
+a token twice ends the whole session.
+```json
+{ "accessToken": "jwt" }
+```
+
+### Log out
+`POST /api/auth/logout` (refresh cookie)
+
+Response: `204 No Content`, clears the cookie.
+
+### Forgot password
+`POST /api/auth/forgot-password` (no auth, rate limited)
+
+Request:
+```json
+{ "email": "ana@example.com" }
+```
+
+Response: `202 Accepted`, the same whether or not the account exists. If it does, a link
+`APP_URL/reset-password#token=...` is emailed. It is valid for 1 hour, and only the newest link
+works.
+```json
+{ "message": "If an account exists, we have sent a reset link." }
+```
+
+### Reset password
+`POST /api/auth/reset-password` (no auth, rate limited)
+
+Request:
+```json
+{ "token": "token-from-the-link", "password": "new password" }
+```
+
+Response: `204 No Content`. All sessions end, so the user must log in again; an access token already
+issued keeps working until it expires. `400` if the link is invalid, used or expired.
