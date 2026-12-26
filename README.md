@@ -22,6 +22,21 @@ npm run dev:frontend   # http://localhost:5173 (in a second terminal)
 
 Stop the database with `npm run db:down`. Your data is kept in a volume.
 
+## Environment variables
+
+Set these in `backend/.env`.
+
+| Variable | Required | Description |
+|---|---|---|
+| `DATABASE_URL` | yes | PostgreSQL connection string |
+| `JWT_SECRET` | yes | Signs access tokens; at least 32 characters |
+| `PORT` | no | Backend port, default `3000` |
+| `NODE_ENV` | no | `development` (default), `test` or `production` |
+| `APP_URL` | in production | Address of the web app, used in email links; default `http://localhost:5173` |
+| `RESEND_API_KEY` | in production | Sends email through Resend. Without it, development prints emails in the terminal |
+| `EMAIL_FROM` | with the API key | Sender address |
+| `TEST_DATABASE_URL` | no | Test database; its name must end in `_test` |
+
 ## Checks
 
 ```bash
@@ -37,4 +52,5 @@ npm run build
 - [Requirements](docs/requirements.md)
 - [Task list and progress](docs/tasks.md)
 - [Architecture](docs/architecture.md)
+- [API reference](docs/api.md)
 - [Decision records](docs/decisions/)
