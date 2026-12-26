@@ -1,0 +1,21 @@
+# Local development database only. Production uses a managed PostgreSQL.
+services:
+  db:
+    image: docker.io/library/postgres:18-alpine
+    environment:
+      POSTGRES_USER: welltrack
+      POSTGRES_PASSWORD: welltrack
+      POSTGRES_DB: welltrack
+    ports:
+      # Reachable from this computer only, not from the network.
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U welltrack -d welltrack']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:
