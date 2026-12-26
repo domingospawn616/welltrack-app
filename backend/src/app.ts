@@ -1,18 +1,23 @@
+import cookieParser from 'cookie-parser';
 import express, { Router } from 'express';
+import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middlewares/error-handler.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 
 // Builds the Express app without opening a port, so tests can import it.
-export function createApp() {
+export function createApp({ authRateLimit = 20 } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  // Behind the host's proxy, this makes req.ip the visitor's address, which rate limiting needs.
+  if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
   app.use(express.json({ limit: '100kb' }));
+  app.use(cookieParser());
 
   const api = Router();
   api.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
-  api.use('/auth', authRoutes());
+  api.use('/auth', authRoutes({ rateLimit: authRateLimit }));
   app.use('/api', api, notFoundHandler);
 
   app.use(errorHandler);

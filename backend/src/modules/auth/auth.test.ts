@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createApp } from '../../app.js';
 import { prisma } from '../../shared/db/prisma.js';
 
-const app = createApp();
+const app = createApp({ authRateLimit: 1000 });
 const account = { email: 'ana@example.com', password: 'correct horse', displayName: 'Ana' };
 const register = (body: object = account) => request(app).post('/api/auth/register').send(body);
 const login = (email: string, password: string) =>
