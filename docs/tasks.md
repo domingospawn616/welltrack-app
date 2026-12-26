@@ -11,11 +11,11 @@
 ## Progress
 | Phase | Weeks | Tasks | Done | Milestone |
 |---|---|---|---|---|
-| 1. Backend | 1-3 | T01-T15 | 3 / 15 | API tested and deployed |
+| 1. Backend | 1-3 | T01-T15 | 4 / 15 | API tested and deployed |
 | 2. Frontend foundation | 4-6 | T16-T23 | 0 / 8 | Users can log all four types |
 | 3. Full features | 7-9 | T24-T31 | 0 / 8 | History, trends, settings and export work |
 | 4. Polish and launch | 10-12 | T32-T38 | 0 / 7 | Beta users onboarded |
-| **Total** | | | **3 / 38** | |
+| **Total** | | | **4 / 38** | |
 
 ## Gaps in the spec, with the defaults used below
 | Gap | Default |
@@ -37,7 +37,7 @@
   - Done when: `prisma migrate dev` succeeds
 - [x] **T03** Write the Prisma schema, including the additions above and `(user_id, logged_at)` indexes
   - Done when: Migration applies to an empty database
-- [ ] **T04** Seed the 11 symptoms and 5 habits
+- [x] **T04** Seed the 11 symptoms and 5 habits
   - Done when: Running the seed twice creates no duplicates
 - [ ] **T05** Express base: routing, Zod validation, central error handler, Vitest + Supertest on a test database
   - Done when: A sample request test passes; bad input returns 400
@@ -159,3 +159,4 @@ Mobile apps, wearables, sharing with doctors or family, offline mode.
 | 2026-12-26 | T01 | npm workspaces; typecheck, lint, format and build pass; both apps start |
 | 2026-12-26 | T02 | PostgreSQL 18 in Compose; Prisma 7; migrate and a test query succeed |
 | 2026-12-26 | T03 | Initial migration applies to an empty database |
+| 2026-12-26 | T04 | Seed run twice: 11 symptoms, 5 habits, no duplicates |
