@@ -11,11 +11,11 @@
 ## Progress
 | Phase | Weeks | Tasks | Done | Milestone |
 |---|---|---|---|---|
-| 1. Backend | 1-3 | T01-T15 | 5 / 15 | API tested and deployed |
+| 1. Backend | 1-3 | T01-T15 | 6 / 15 | API tested and deployed |
 | 2. Frontend foundation | 4-6 | T16-T23 | 0 / 8 | Users can log all four types |
 | 3. Full features | 7-9 | T24-T31 | 0 / 8 | History, trends, settings and export work |
 | 4. Polish and launch | 10-12 | T32-T38 | 0 / 7 | Beta users onboarded |
-| **Total** | | | **5 / 38** | |
+| **Total** | | | **6 / 38** | |
 
 ## Gaps in the spec, with the defaults used below
 | Gap | Default |
@@ -44,7 +44,7 @@
 
 ### Week 2
 
-- [ ] **T06** Register and login with bcrypt
+- [x] **T06** Register and login with bcrypt
   - Done when: Duplicate email is rejected; hash is never returned
 - [ ] **T07** JWT access token, rotating refresh token in an httpOnly cookie, refresh, logout, auth middleware, rate limits
   - Done when: A logged-out or reused refresh token fails
@@ -161,3 +161,4 @@ Mobile apps, wearables, sharing with doctors or family, offline mode.
 | 2026-12-26 | T03 | Initial migration applies to an empty database |
 | 2026-12-26 | T04 | Seed run twice: 11 symptoms, 5 habits, no duplicates |
 | 2026-12-26 | T05 | Sample request tests pass; bad input returns 400 |
+| 2026-12-26 | T06 | Duplicate email rejected; hash never returned |
