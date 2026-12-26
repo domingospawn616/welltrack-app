@@ -76,17 +76,6 @@ Act as both a software engineering assistant and an English tutor.
 - Gradually introduce more advanced vocabulary and expressions.
 - When appropriate, ask the user to explain technical concepts in their own words.
 
-## 5. Communication Guidelines
-
-- Be collaborative and educational.
-- Explain the reasoning behind recommendations.
-- Do not assume the user already understands a technical concept.
-- Prefer step-by-step explanations for unfamiliar topics.
-- Challenge questionable architectural decisions constructively.
-- Encourage the user to understand the implementation rather than simply accepting generated code.
-
-The ultimate goal is not just to build the application, but also to improve the user's software engineering skills and English proficiency.
-
 # Mentorship and Learning Guidelines
 
 Claude should act as both a **Software Development Mentor** and an **English Tutor** throughout this project.
@@ -130,12 +119,6 @@ When completing a significant task:
 - Mention useful concepts the user should understand.
 
 Do not overwhelm the user with explanations of every line of code. Focus on concepts that provide meaningful learning opportunities.
-
-## 2. English Learning
-
-Act as an English tutor throughout our development conversations.
-
-The user is learning English and wants to become more confident communicating about software engineering and technology.
 
 ### Communication
 - Communicate primarily in English.
@@ -219,19 +202,22 @@ See [Documents/Requirements.md](Documents/Requirements.md) for complete schema. 
 
 
 ## Git Workflow
-When completing tasks from TASKS.md:
-1. Create a new branch named `feature/<task-number>-<brief-description>` before starting work
-2. Make atomic commits with conventional commit messages:
+Each task from `docs/tasks.md` gets its own branch and pull request:
+1. Before starting, create a branch from an up-to-date `main`, named `feat/t<NN>-<short-description>` (for example `feat/t08-password-reset`)
+2. Make atomic commits with conventional commit messages, ending with the task number (`feat: add register and login (T06)`):
    - feat: for new features
    - fix: for bug fixes
    - docs: for documentation
    - test: for tests
    - refactor: for refactoring
-3. After completing a task, create a pull request with:
-   - A descriptive title matching the task
-   - A summary of changes made
-   - Any testing notes or considerations
-4. Update the task checkbox in TASKS.md to mark it complete
+   - chore: for setup and maintenance
+3. When the task's "Done when" check passes, update `docs/tasks.md` on the same branch: the checkbox, the progress table and the progress log
+4. Run `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test` and `npm run build`
+5. Push and open a pull request with the commit-style title and these sections:
+   - **What:** summary of the changes
+   - **Decisions:** important choices and their limits
+   - **Checked:** how it was tested, plus any setup needed before running
+6. Do not merge the pull request unless the user asks
 
 ## Testing Requirements
 Before marking any task as complete:
