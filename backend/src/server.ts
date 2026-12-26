@@ -1,8 +1,7 @@
-import { app } from './app.js';
+import { createApp } from './app.js';
+import { env } from './config/env.js';
 
-const port = Number(process.env.PORT ?? 3000);
-
-app.listen(port, (error) => {
+createApp().listen(env.PORT, (error) => {
   if (error) throw error;
-  console.log(`Server listening on http://localhost:${port}`);
+  console.log(`Server listening on http://localhost:${env.PORT}`);
 });
