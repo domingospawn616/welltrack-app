@@ -88,3 +88,37 @@ Request:
 
 Response: `204 No Content`. All sessions end, so the user must log in again; an access token already
 issued keeps working until it expires. `400` if the link is invalid, used or expired.
+
+## Users
+
+All three need `Authorization: Bearer <accessToken>` and return `401` without a valid one.
+
+### Get my profile
+`GET /api/users/me` (requires auth)
+
+Response: `200 OK`
+```json
+{ "user": { "id": "uuid", "email": "ana@example.com", "displayName": "Ana", "timezone": "Europe/Lisbon", "createdAt": "2026-12-26T10:00:00.000Z" } }
+```
+
+### Update my profile
+`PATCH /api/users/me` (requires auth)
+
+Request (send one or both; any other field is rejected with `400`):
+```json
+{ "displayName": "Ana B", "timezone": "Europe/Lisbon" }
+```
+
+Response: `200 OK`, same body as get.
+
+### Delete my account
+`DELETE /api/users/me` (requires auth, rate limited: 20 requests per 15 minutes per IP address)
+
+Permanently deletes the account and all of its data.
+
+Request:
+```json
+{ "password": "correct horse" }
+```
+
+Response: `204 No Content`, clears the refresh cookie. `403` if the password is wrong.
