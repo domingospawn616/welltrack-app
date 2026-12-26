@@ -3,6 +3,7 @@ import express, { Router } from 'express';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middlewares/error-handler.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
+import { usersRoutes } from './modules/users/users.routes.js';
 
 // Builds the Express app without opening a port, so tests can import it.
 export function createApp({ authRateLimit = 20 } = {}) {
@@ -18,6 +19,7 @@ export function createApp({ authRateLimit = 20 } = {}) {
     res.json({ status: 'ok' });
   });
   api.use('/auth', authRoutes({ rateLimit: authRateLimit }));
+  api.use('/users', usersRoutes({ rateLimit: authRateLimit }));
   app.use('/api', api, notFoundHandler);
 
   app.use(errorHandler);
