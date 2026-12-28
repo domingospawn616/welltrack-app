@@ -3,7 +3,9 @@ import express, { Router } from 'express';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middlewares/error-handler.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
+import { habitLogRoutes } from './modules/habits/habit-logs.routes.js';
 import { habitRoutes } from './modules/habits/habits.routes.js';
+import { medicationLogRoutes } from './modules/medications/medication-logs.routes.js';
 import { medicationRoutes } from './modules/medications/medications.routes.js';
 import { moodLogRoutes } from './modules/moods/mood-logs.routes.js';
 import { symptomLogRoutes } from './modules/symptoms/symptom-logs.routes.js';
@@ -30,6 +32,8 @@ export function createApp({ authRateLimit = 20 } = {}) {
   api.use('/medications', medicationRoutes());
   api.use('/symptom-logs', symptomLogRoutes());
   api.use('/mood-logs', moodLogRoutes());
+  api.use('/medication-logs', medicationLogRoutes());
+  api.use('/habit-logs', habitLogRoutes());
   app.use('/api', api, notFoundHandler);
 
   app.use(errorHandler);
