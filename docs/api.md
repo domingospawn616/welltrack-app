@@ -225,3 +225,28 @@ Response: `201 Created`, `{ "symptomLog": { ... } }` or `{ "moodLog": { ... } }`
 ### Update and delete
 `PATCH /api/symptom-logs/:id`, `PATCH /api/mood-logs/:id`: any field except `symptomId`
 (`200 OK`). `DELETE` on the same paths returns `204 No Content`.
+
+## Medication and habit logs
+
+Same rules as symptom and mood logs: authentication, `loggedAt`, `startDate`, `endDate`, newest
+first, and `404` for another user's log.
+
+`GET /api/medication-logs` returns `{ "medicationLogs": [...] }` and `GET /api/habit-logs` returns
+`{ "habitLogs": [...] }`. Each log includes its medication's or habit's name.
+
+`POST /api/medication-logs` (`takenAt` and `notes` are optional):
+```json
+{ "medicationId": "uuid", "taken": true, "takenAt": "2026-12-28T08:00:00Z" }
+```
+
+`POST /api/habit-logs` needs exactly the value that matches the habit's `trackingType`:
+`valueBoolean`, `valueNumeric` (0 to 100000) or `valueDuration` (whole minutes, 0 to 1440). Anything
+else is `400`.
+```json
+{ "habitId": "uuid", "valueDuration": 450 }
+```
+
+Both return `201 Created` with `{ "medicationLog": { ... } }` or `{ "habitLog": { ... } }`.
+
+`PATCH /:id` changes any field except `medicationId` or `habitId` (`200 OK`). `DELETE /:id` returns
+`204 No Content`.

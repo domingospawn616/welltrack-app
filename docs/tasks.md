@@ -11,11 +11,11 @@
 ## Progress
 | Phase | Weeks | Tasks | Done | Milestone |
 |---|---|---|---|---|
-| 1. Backend | 1-3 | T01-T15 | 12 / 15 | API tested and deployed |
+| 1. Backend | 1-3 | T01-T15 | 13 / 15 | API tested and deployed |
 | 2. Frontend foundation | 4-6 | T16-T23 | 3 / 8 | Users can log all four types |
 | 3. Full features | 7-9 | T24-T31 | 0 / 8 | History, trends, settings and export work |
 | 4. Polish and launch | 10-12 | T32-T38 | 0 / 7 | Beta users onboarded |
-| **Total** | | | **15 / 38** | |
+| **Total** | | | **16 / 38** | |
 
 ## Gaps in the spec, with the defaults used below
 | Gap | Default |
@@ -61,7 +61,7 @@
   - Done when: CRUD tests pass
 - [x] **T12** Symptom log and mood log endpoints with date filters; pagination on symptom logs
   - Done when: Ranges (1-10, 1-5) are enforced
-- [ ] **T13** Medication log and habit log endpoints
+- [x] **T13** Medication log and habit log endpoints
   - Done when: Habit value must match its `tracking_type`
 - [ ] **T14** Ownership tests across every `:id` route and every referenced id
   - Done when: User A cannot read, change or log against user B's data
@@ -171,3 +171,4 @@ Mobile apps, wearables, sharing with doctors or family, offline mode.
 | 2026-12-28 | T10 | Users see built-in items plus their own only |
 | 2026-12-28 | T11 | CRUD tests pass |
 | 2026-12-28 | T12 | Ranges enforced; day filters follow the user's timezone |
+| 2026-12-28 | T13 | Habit value must match its tracking type, on create and update |
