@@ -189,3 +189,39 @@ All need authentication. Another user's medication returns `404`.
 `frequency`) and returns `200 OK`.
 
 `DELETE /api/medications/:id` returns `204 No Content`. A medication with logs is deactivated instead.
+
+## Symptom and mood logs
+
+All need authentication. Another user's log returns `404`.
+
+`loggedAt` is an ISO 8601 time with an offset, and defaults to now. `startDate` and `endDate` are
+`YYYY-MM-DD` calendar days in the user's timezone; both are included and both are optional.
+
+### List
+`GET /api/symptom-logs?startDate=&endDate=&limit=50&offset=0` (`limit` at most 100)
+
+`GET /api/mood-logs?startDate=&endDate=`
+
+Response: `200 OK`, newest first
+```json
+{ "symptomLogs": [{ "id": "uuid", "symptomId": "uuid", "symptom": { "name": "Headache" }, "severity": 7, "notes": null, "loggedAt": "2026-12-28T10:00:00.000Z" }], "total": 1 }
+```
+```json
+{ "moodLogs": [{ "id": "uuid", "moodScore": 4, "energyLevel": 2, "stressLevel": null, "notes": null, "loggedAt": "2026-12-28T10:00:00.000Z" }] }
+```
+
+### Create
+`POST /api/symptom-logs` (`severity` 1-10) and `POST /api/mood-logs` (scores 1-5; energy and stress
+are optional)
+```json
+{ "symptomId": "uuid", "severity": 7, "notes": "Started after lunch" }
+```
+```json
+{ "moodScore": 4, "energyLevel": 2 }
+```
+
+Response: `201 Created`, `{ "symptomLog": { ... } }` or `{ "moodLog": { ... } }`
+
+### Update and delete
+`PATCH /api/symptom-logs/:id`, `PATCH /api/mood-logs/:id`: any field except `symptomId`
+(`200 OK`). `DELETE` on the same paths returns `204 No Content`.
