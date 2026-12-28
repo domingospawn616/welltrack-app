@@ -65,7 +65,7 @@
   - Done when: Habit value must match its `tracking_type`
 - [x] **T14** Ownership tests across every `:id` route and every referenced id
   - Done when: User A cannot read, change or log against user B's data
-- [ ] **T15** Deploy a bare version to Railway with CI running tests
+- [ ] **T15** Deploy a bare version to Railway with CI running tests (blocked: needs a Railway project; see `docs/deployment.md`)
   - Done when: A public HTTPS URL answers a health check
 
 ## Phase 2: Frontend foundation (weeks 4-6)

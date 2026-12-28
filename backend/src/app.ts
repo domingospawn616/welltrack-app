@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cookieParser from 'cookie-parser';
 import express, { Router } from 'express';
 import { env } from './config/env.js';
@@ -12,8 +14,15 @@ import { symptomLogRoutes } from './modules/symptoms/symptom-logs.routes.js';
 import { symptomRoutes } from './modules/symptoms/symptoms.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
 
+const builtWebDir = fileURLToPath(new URL('../../frontend/dist', import.meta.url));
+
 // Builds the Express app without opening a port, so tests can import it.
-export function createApp({ authRateLimit = 20 } = {}) {
+export function createApp({
+  authRateLimit = 20,
+  // In production one server delivers both the API and the built web app. In development, Vite
+  // serves the web app.
+  webDir = env.NODE_ENV === 'production' ? builtWebDir : undefined,
+}: { authRateLimit?: number; webDir?: string } = {}) {
   const app = express();
   app.disable('x-powered-by');
   // Behind the host's proxy, this makes req.ip the visitor's address, which rate limiting needs.
@@ -35,6 +44,14 @@ export function createApp({ authRateLimit = 20 } = {}) {
   api.use('/medication-logs', medicationLogRoutes());
   api.use('/habit-logs', habitLogRoutes());
   app.use('/api', api, notFoundHandler);
+
+  if (webDir) {
+    app.use(express.static(webDir));
+    // A missing script or style must be a 404, not the HTML page.
+    app.use('/assets', notFoundHandler);
+    // Every other address is a page of the web app, which does its own routing.
+    app.get('/{*path}', (_req, res) => res.sendFile(join(webDir, 'index.html')));
+  }
 
   app.use(errorHandler);
   return app;

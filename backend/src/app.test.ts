@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import express from 'express';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
@@ -48,5 +51,24 @@ describe('error handler', () => {
     expect(res.status).toBe(500);
     expect(JSON.stringify(res.body)).not.toContain('secret detail');
     log.mockRestore();
+  });
+});
+
+describe('built web app', () => {
+  const webDir = mkdtempSync(join(tmpdir(), 'welltrack-web-'));
+  writeFileSync(join(webDir, 'index.html'), '<h1>WellTrack</h1>');
+  const web = createApp({ webDir });
+
+  it('serves the page for any app address', async () => {
+    for (const url of ['/', '/history', '/reset-password']) {
+      const res = await request(web).get(url).expect(200);
+      expect(res.text).toContain('WellTrack');
+    }
+  });
+
+  it('keeps 404 for unknown API routes and missing assets', async () => {
+    const res = await request(web).get('/api/nope').expect(404);
+    expect(res.body).toEqual({ error: 'Not found' });
+    await request(web).get('/assets/missing.js').expect(404);
   });
 });
