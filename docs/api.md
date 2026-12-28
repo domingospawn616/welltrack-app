@@ -170,3 +170,22 @@ Response: `204 No Content`. An item with logs is deactivated instead, to keep th
 auth). Built-in items only.
 
 Response: `204 No Content`
+
+## Medications
+
+All need authentication. Another user's medication returns `404`.
+
+`GET /api/medications` returns `{ "medications": [...] }`, without deleted ones.
+
+`POST /api/medications` (`dosage` and `frequency` are optional free text) returns `201 Created`:
+```json
+{ "name": "Ibuprofen", "dosage": "400mg", "frequency": "twice daily" }
+```
+```json
+{ "medication": { "id": "uuid", "name": "Ibuprofen", "dosage": "400mg", "frequency": "twice daily", "createdAt": "2026-12-28T10:00:00.000Z" } }
+```
+
+`PATCH /api/medications/:id` changes any of those three fields (`null` clears `dosage` or
+`frequency`) and returns `200 OK`.
+
+`DELETE /api/medications/:id` returns `204 No Content`. A medication with logs is deactivated instead.
