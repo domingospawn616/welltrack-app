@@ -11,11 +11,11 @@
 ## Progress
 | Phase | Weeks | Tasks | Done | Milestone |
 |---|---|---|---|---|
-| 1. Backend | 1-3 | T01-T15 | 10 / 15 | API tested and deployed |
+| 1. Backend | 1-3 | T01-T15 | 11 / 15 | API tested and deployed |
 | 2. Frontend foundation | 4-6 | T16-T23 | 3 / 8 | Users can log all four types |
 | 3. Full features | 7-9 | T24-T31 | 0 / 8 | History, trends, settings and export work |
 | 4. Polish and launch | 10-12 | T32-T38 | 0 / 7 | Beta users onboarded |
-| **Total** | | | **13 / 38** | |
+| **Total** | | | **14 / 38** | |
 
 ## Gaps in the spec, with the defaults used below
 | Gap | Default |
@@ -57,7 +57,7 @@
 
 - [x] **T10** Symptom and habit endpoints, including hide and unhide
   - Done when: Users see system items plus their own only
-- [ ] **T11** Medication endpoints
+- [x] **T11** Medication endpoints
   - Done when: CRUD tests pass
 - [ ] **T12** Symptom log and mood log endpoints with date filters; pagination on symptom logs
   - Done when: Ranges (1-10, 1-5) are enforced
@@ -169,3 +169,4 @@ Mobile apps, wearables, sharing with doctors or family, offline mode.
 | 2026-12-26 | T17 | Invalid access token renewed in the browser, including two tabs at once |
 | 2026-12-26 | T18 | Register, login, logout, forgot and reset work in Chrome |
 | 2026-12-28 | T10 | Users see built-in items plus their own only |
+| 2026-12-28 | T11 | CRUD tests pass |
