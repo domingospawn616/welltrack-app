@@ -122,3 +122,51 @@ Request:
 ```
 
 Response: `204 No Content`, clears the refresh cookie. `403` if the password is wrong.
+
+## Symptoms and habits
+
+All need authentication. Built-in items can be hidden but not changed (`403`). Another user's item
+returns `404`. `/api/habits` works like `/api/symptoms`.
+
+### List
+`GET /api/symptoms`, `GET /api/habits` (requires auth)
+
+Response: `200 OK`, built-in and own items. Deleted items are left out.
+```json
+{ "symptoms": [{ "id": "uuid", "name": "Headache", "category": "pain", "isCustom": false, "hidden": false }] }
+```
+A habit has `trackingType` (`boolean`, `numeric` or `duration`) and `unit` instead of `category`.
+
+### Create
+`POST /api/symptoms`, `POST /api/habits` (requires auth)
+
+Request (`category` and `unit` are optional):
+```json
+{ "name": "Tinnitus", "category": "neurological" }
+```
+```json
+{ "name": "Walk", "trackingType": "duration", "unit": "minutes" }
+```
+
+Response: `201 Created`, `{ "symptom": { ... } }` or `{ "habit": { ... } }`
+
+### Update
+`PATCH /api/symptoms/:id`, `PATCH /api/habits/:id` (requires auth)
+
+Request (`name` and `category`, or `name` and `unit`; the tracking type cannot change):
+```json
+{ "name": "Ringing ears" }
+```
+
+Response: `200 OK`, same body as create.
+
+### Delete
+`DELETE /api/symptoms/:id`, `DELETE /api/habits/:id` (requires auth)
+
+Response: `204 No Content`. An item with logs is deactivated instead, to keep the history.
+
+### Hide and unhide
+`POST /api/symptoms/:id/hide`, `DELETE /api/symptoms/:id/hide`, and the same for habits (requires
+auth). Built-in items only.
+
+Response: `204 No Content`
