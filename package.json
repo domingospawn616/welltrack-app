@@ -18,7 +18,9 @@
     "db:down": "docker compose down",
     "db:migrate": "npm run db:migrate -w backend",
     "db:seed": "npm run db:seed -w backend",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "start": "npm run start -w backend",
+    "db:deploy": "npm run db:deploy -w backend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

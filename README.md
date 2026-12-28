@@ -22,6 +22,16 @@ npm run dev:frontend   # http://localhost:5173 (in a second terminal; /api is pr
 
 Stop the database with `npm run db:down`. Your data is kept in a volume.
 
+## Production
+
+| Script | What it does |
+|---|---|
+| `npm run build` | Builds the frontend and backend |
+| `npm run db:deploy` | Applies migrations and adds the default symptoms and habits |
+| `npm start` | Starts the server, which serves the API and the built web app |
+
+See [Deployment](docs/deployment.md). GitHub Actions runs all checks on every pull request.
+
 ## Environment variables
 
 Set these in `backend/.env`.
@@ -53,4 +63,5 @@ npm run build
 - [Task list and progress](docs/tasks.md)
 - [Architecture](docs/architecture.md)
 - [API reference](docs/api.md)
+- [Deployment](docs/deployment.md)
 - [Decision records](docs/decisions/)
