@@ -5,6 +5,8 @@ import { errorHandler, notFoundHandler } from './middlewares/error-handler.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { habitRoutes } from './modules/habits/habits.routes.js';
 import { medicationRoutes } from './modules/medications/medications.routes.js';
+import { moodLogRoutes } from './modules/moods/mood-logs.routes.js';
+import { symptomLogRoutes } from './modules/symptoms/symptom-logs.routes.js';
 import { symptomRoutes } from './modules/symptoms/symptoms.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
 
@@ -26,6 +28,8 @@ export function createApp({ authRateLimit = 20 } = {}) {
   api.use('/symptoms', symptomRoutes());
   api.use('/habits', habitRoutes());
   api.use('/medications', medicationRoutes());
+  api.use('/symptom-logs', symptomLogRoutes());
+  api.use('/mood-logs', moodLogRoutes());
   app.use('/api', api, notFoundHandler);
 
   app.use(errorHandler);
